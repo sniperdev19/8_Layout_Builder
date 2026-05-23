@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSS Layout Builder</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-left">
+      <div class="logo"><i class="fa-solid fa-table-cells-large"></i></div>
+      <h1 class="title">CSS Layout <span class="accent">Builder</span></h1>
+    </div>
+    <nav class="header-nav">
+      <span class="kbd-hint"><kbd>Del</kbd> Supprimer &nbsp;|&nbsp; <kbd>↑↓←→</kbd> Déplacer &nbsp;|&nbsp; <kbd>Shift</kbd> +10px</span>
+      <button class="btn-ghost" id="btn-clear">
+        <i class="fa-solid fa-trash"></i> Vider
+      </button>
+      <button class="btn-ghost" id="btn-download-css">
+        <i class="fa-brands fa-css3-alt"></i> CSS
+      </button>
+      <button class="btn-primary" id="btn-download-html">
+        <i class="fa-brands fa-html5"></i> Télécharger HTML
+      </button>
+    </nav>
+  </header>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- LEFT : PROPRIÉTÉS -->
+    <section class="panel panel-left">
+      <h2 class="panel-title">PROPRIÉTÉS</h2>
+
+      <!-- Ajouter un élément -->
+      <div class="add-box-section">
+        <button class="btn-add-box" id="btn-add-box">
+          <i class="fa-solid fa-plus"></i> Ajouter
+        </button>
+        <select class="element-type-select" id="element-type">
+          <option value="div">div</option>
+          <option value="header">header</option>
+          <option value="nav">nav</option>
+          <option value="main">main</option>
+          <option value="section">section</option>
+          <option value="aside">aside</option>
+          <option value="footer">footer</option>
+          <option value="article">article</option>
+          <option value="button">button</option>
+        </select>
+      </div>
+
+      <!-- Form propriétés (visible si sélection) -->
+      <div id="props-form" class="props-form hidden">
+
+        <div class="props-section-title">IDENTITÉ</div>
+
+        <div class="control-group">
+          <div class="control-label"><i class="fa-solid fa-tag"></i> Nom / classe</div>
+          <input type="text" id="prop-name" class="text-input" placeholder="mon-element" />
+        </div>
+
+        <div class="control-group">
+          <div class="control-label"><i class="fa-solid fa-code"></i> Balise HTML</div>
+          <select id="prop-type" class="select-input">
+            <option value="div">div</option>
+            <option value="header">header</option>
+            <option value="nav">nav</option>
+            <option value="main">main</option>
+            <option value="section">section</option>
+            <option value="aside">aside</option>
+            <option value="footer">footer</option>
+            <option value="article">article</option>
+            <option value="button">button</option>
+          </select>
+        </div>
+
+        <div class="props-section-title">DIMENSIONS & POSITION</div>
+
+        <div class="control-group">
+          <div class="control-label"><i class="fa-solid fa-arrows-left-right"></i> Largeur</div>
+          <div class="control-inputs">
+            <input type="range" id="prop-width" class="slider" min="20" max="2000" value="200" />
+            <input type="number" id="prop-width-num" class="num-input" value="200" min="20" max="2000" />
+            <span class="unit">px</span>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="control-label"><i class="fa-solid fa-arrows-up-down"></i> Hauteur</div>
+          <div class="control-inputs">
+            <input type="range" id="prop-height" class="slider" min="20" max="1200" value="100" />
+            <input type="number" id="prop-height-num" class="num-input" value="100" min="20" max="1200" />
+            <span class="unit">px</span>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="control-label"><i class="fa-solid fa-arrow-right"></i> Position X</div>
+          <div class="control-inputs">
+            <input type="range" id="prop-x" class="slider" min="0" max="1980" value="0" />
+            <input type="number" id="prop-x-num" class="num-input" value="0" min="0" max="1980" />
+            <span class="unit">px</span>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="control-label"><i class="fa-solid fa-arrow-down"></i> Position Y</div>
+          <div class="control-inputs">
+            <input type="range" id="prop-y" class="slider" min="0" max="1180" value="0" />
+            <input type="number" id="prop-y-num" class="num-input" value="0" min="0" max="1180" />
+            <span class="unit">px</span>
+          </div>
+        </div>
+
+        <div class="props-section-title">APPARENCE</div>
+
+        <div class="control-group">
+          <div class="control-label"><i class="fa-solid fa-fill-drip"></i> Couleur fond</div>
+          <div class="control-inputs color-inputs">
+            <label class="color-swatch-wrapper">
+              <input type="color" id="prop-bg" value="#e8edf4" />
+              <span class="color-swatch" id="bg-swatch" style="background:#e8edf4"></span>
+            </label>
+            <input type="text" id="prop-bg-text" class="rgba-text" value="#e8edf4" />
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="control-label"><i class="fa-solid fa-vector-square"></i> Border-radius</div>
+          <div class="control-inputs">
+            <input type="range" id="prop-radius" class="slider" min="0" max="60" value="0" />
+            <input type="number" id="prop-radius-num" class="num-input" value="0" min="0" max="60" />
+            <span class="unit">px</span>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="control-label"><i class="fa-solid fa-droplet"></i> Opacité</div>
+          <div class="control-inputs">
+            <input type="range" id="prop-opacity" class="slider" min="10" max="100" value="100" />
+            <input type="number" id="prop-opacity-num" class="num-input" value="100" min="10" max="100" />
+            <span class="unit">%</span>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="control-label"><i class="fa-solid fa-layer-group"></i> Z-index</div>
+          <div class="control-inputs">
+            <input type="range" id="prop-zindex" class="slider" min="1" max="20" value="1" />
+            <input type="number" id="prop-zindex-num" class="num-input" value="1" min="1" max="20" />
+          </div>
+        </div>
+
+        <div class="props-section-title">BORDURE</div>
+
+        <div class="control-group">
+          <div class="control-label"><i class="fa-regular fa-square"></i> Épaisseur</div>
+          <div class="control-inputs">
+            <input type="range" id="prop-bw" class="slider" min="0" max="10" value="1" />
+            <input type="number" id="prop-bw-num" class="num-input" value="1" min="0" max="10" />
+            <span class="unit">px</span>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="control-label"><i class="fa-solid fa-minus"></i> Style</div>
+          <select id="prop-bstyle" class="select-input">
+            <option value="solid">solid</option>
+            <option value="dashed">dashed</option>
+            <option value="dotted">dotted</option>
+            <option value="none">none</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <div class="control-label"><i class="fa-solid fa-pen"></i> Couleur bordure</div>
+          <div class="control-inputs color-inputs">
+            <label class="color-swatch-wrapper">
+              <input type="color" id="prop-bc" value="#cccccc" />
+              <span class="color-swatch" id="bc-swatch" style="background:#cccccc"></span>
+            </label>
+            <input type="text" id="prop-bc-text" class="rgba-text" value="#cccccc" />
+          </div>
+        </div>
+
+        <div class="props-section-title">CONTENU</div>
+
+        <div class="control-group">
+          <div class="control-label"><i class="fa-solid fa-font"></i> Étiquette</div>
+          <input type="text" id="prop-label" class="text-input" placeholder="Header, Section..." />
+        </div>
+
+        <div class="control-actions">
+          <button class="btn-duplicate" id="btn-duplicate">
+            <i class="fa-regular fa-copy"></i> Dupliquer
+          </button>
+          <button class="btn-delete" id="btn-delete-box">
+            <i class="fa-solid fa-trash"></i> Supprimer
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Placeholder -->
+      <div id="no-selection" class="no-selection">
+        <i class="fa-regular fa-hand-pointer"></i>
+        <p>Cliquez sur un élément du canvas pour modifier ses propriétés</p>
+      </div>
+
+      <!-- Calques -->
+      <div class="layers-section">
+        <div class="props-section-title">
+          CALQUES <span class="layers-count" id="layers-count">0</span>
+        </div>
+        <div id="layers-list" class="layers-list"></div>
+      </div>
+
+    </section>
+
+    <!-- CENTER : CANVAS -->
+    <section class="panel panel-center">
+      <div class="canvas-toolbar">
+        <h2 class="panel-title" style="margin:0;padding:0;border:none">CANVAS</h2>
+        <div class="canvas-tools">
+          <label class="snap-label">
+            <input type="checkbox" id="snap-grid" checked />
+            Aimant 10px
+          </label>
+          <label class="snap-label">
+            <input type="checkbox" id="show-grid" checked />
+            Grille
+          </label>
+          <div class="canvas-size-row">
+            <span class="canvas-size-label">Page :</span>
+            <input type="number" id="canvas-w-input" class="canvas-dim-input" value="2000" min="200" max="8000" step="10" title="Largeur du canvas" />
+            <span class="dim-sep">×</span>
+            <input type="number" id="canvas-h-input" class="canvas-dim-input" value="1200" min="200" max="8000" step="10" title="Hauteur du canvas" />
+            <span class="dim-unit">px</span>
+            <button class="btn-canvas-apply" id="btn-canvas-apply" title="Appliquer les dimensions (Entrée)">
+              <i class="fa-solid fa-check"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="canvas-scroll" id="canvas-scroll">
+        <div class="canvas-wrapper" id="canvas-wrapper">
+          <div class="canvas" id="canvas">
+            <!-- boxes posées ici -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT : CODE -->
+    <section class="panel panel-right">
+      <div class="panel-title-row">
+        <h2 class="panel-title">CODE</h2>
+        <div class="code-tabs">
+          <button class="code-tab active" data-tab="html">HTML</button>
+          <button class="code-tab" data-tab="css">CSS</button>
+        </div>
+      </div>
+
+      <div class="code-block" id="code-block">
+        <pre><code id="code-output"></code></pre>
+        <button class="btn-copy-code" id="btn-copy-code" title="Copier">
+          <i class="fa-regular fa-copy"></i>
+        </button>
+      </div>
+
+      <p class="code-hint">Copiez ce code ou téléchargez-le directement.</p>
+
+      <div class="download-buttons">
+        <button class="btn-dl" id="btn-dl-html">
+          <i class="fa-brands fa-html5"></i> HTML
+        </button>
+        <button class="btn-dl" id="btn-dl-css">
+          <i class="fa-brands fa-css3-alt"></i> CSS
+        </button>
+        <button class="btn-dl btn-dl-both" id="btn-dl-both">
+          <i class="fa-solid fa-file-arrow-down"></i> Les deux
+        </button>
+      </div>
+
+      <!-- Templates rapides -->
+      <h3 class="examples-title">TEMPLATES RAPIDES</h3>
+      <div class="templates-grid" id="templates-grid"></div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>Fait avec <span class="heart">❤</span> pour les développeurs</p>
+    <p>Un outil visuel pour structurer vos layouts CSS</p>
+  </footer>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast">
+    <i class="fa-solid fa-check"></i> <span id="toast-msg">Copié !</span>
+  </div>
+
+  <!-- MODAL CONFIRM -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal">
+      <h2><i class="fa-solid fa-triangle-exclamation"></i> Confirmation</h2>
+      <p id="modal-message">Êtes-vous sûr de vouloir vider le canvas ?</p>
+      <div class="modal-buttons">
+        <button class="btn-ghost" id="modal-cancel">Annuler</button>
+        <button class="btn-danger" id="modal-confirm">Confirmer</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
